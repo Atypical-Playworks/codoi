@@ -30,7 +30,7 @@ export class TechnologyDetector {
 
     for (const commit of sortedCommits) {
       const date = new Date(commit.commit_date)
-      const files = commit.raw_data?.files || []
+      const files = (commit.raw_data as any)?.files || []
 
       // File-based events
       for (const file of files) {

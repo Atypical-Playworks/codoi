@@ -53,12 +53,13 @@ export async function generateSmartRoadmap(
     .join(", ")
 
   // Extract current expertise from AI analysis
-  const currentRoles = aiAnalysis.developer_profile?.roles?.join(", ") || "Developer"
-  const techFocus = aiAnalysis.developer_profile?.tech_focus?.join(", ") || "Not specified"
-  const areasOfExpertise = aiAnalysis.developer_profile?.areas_of_expertise?.slice(0, 5).join("\n- ") || "None detected"
+  const aiData = aiAnalysis as any
+  const currentRoles = aiData.developer_profile?.roles?.join(", ") || "Developer"
+  const techFocus = aiData.developer_profile?.tech_focus?.join(", ") || "Not specified"
+  const areasOfExpertise = aiData.developer_profile?.areas_of_expertise?.slice(0, 5).join("\n- ") || "None detected"
 
   // Extract gaps and recommendations
-  const recommendations = aiAnalysis.recommendations || {}
+  const recommendations = aiData.recommendations || {}
   const identifiedGaps = Object.entries(recommendations)
     .map(([key, value]) => `${key.toUpperCase()}: ${value}`)
     .join("\n")

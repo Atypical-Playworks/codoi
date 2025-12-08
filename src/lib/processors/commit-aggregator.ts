@@ -82,7 +82,7 @@ export class CommitAggregator {
       totalDeletions += commit.deletions || 0
       totalFilesChanged += commit.files_changed || 0
 
-      const files = commit.raw_data?.files || []
+      const files = (commit.raw_data as any)?.files || []
 
       // Extract raw signals from files
       for (const file of files) {

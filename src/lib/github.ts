@@ -143,12 +143,24 @@ export async function getRepoTree(owner: string, repo: string) {
     }
 }
 
-interface Commit {
-  additions: number;
-  deletions: number;
+interface GitHubCommit {
+  sha: string;
+  commit: {
+    message: string;
+    author: {
+      name: string;
+      email: string;
+      date: string;
+    };
+  };
+  stats?: {
+    additions: number;
+    deletions: number;
+    total: number;
+  };
 }
 
-function analyzeCommits(commits: Commit[]) {
+function analyzeCommits(commits: any[]) {
     if (commits.length === 0) {
       return {
         workPatternAnalysis: "Not enough commit data to analyze.",
@@ -164,20 +176,20 @@ function analyzeCommits(commits: Commit[]) {
       totalLinesChanged: 0,
     };
   
-    const firstCommitDate = new Date(commits[commits.length - 1].commit.author.date);
-    const lastCommitDate = new Date(commits[0].commit.author.date);
+    const firstCommitDate = new Date(commits[commits.length - 1].commit_date);
+    const lastCommitDate = new Date(commits[0].commit_date);
     const days = Math.max(differenceInDays(lastCommitDate, firstCommitDate), 1);
     const commitsPerDay = (commitMetrics.totalCommits / days).toFixed(1);
   
     for (const commit of commits) {
-        const commitDate = new Date(commit.commit.author.date);
+        const commitDate = new Date(commit.commit_date);
         const hour = commitDate.getHours();
         const day = getDay(commitDate);
 
         commitMetrics.peakHours[hour] = (commitMetrics.peakHours[hour] || 0) + 1;
         commitMetrics.workdays[day] = (commitMetrics.workdays[day] || 0) + 1;
-        if(commit.stats) {
-            commitMetrics.totalLinesChanged += commit.stats.total;
+        if(commit.raw_data?.stats) {
+            commitMetrics.totalLinesChanged += commit.raw_data.stats.total;
         }
     }
   
