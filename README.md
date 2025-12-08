@@ -9,7 +9,7 @@ Crafted with Firebase Studio, Github Copilot, and the care of a human developer 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
 
-[Live Demo](https://codoi.milumon.dev/) • [Documentation](docs/website-copy.md) • [Vibe Coding Methodology](docs/VIBE_CODING_WITH_REFERENCES.md) • [Report Bug](https://github.com/Milumon/codeinsights/issues)
+[Live Demo](https://codoi.milumon.dev/) • [Deployment Guide](docs/DEPLOYMENT_GUIDE.md) • [Vibe Coding Methodology](docs/VIBE_CODING_WITH_REFERENCES.md) • [Report Bug](https://github.com/Atypical-Playworks/codoi/issues)
 
 ---
 
